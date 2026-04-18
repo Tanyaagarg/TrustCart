@@ -1,0 +1,9 @@
+{
+  "classes": [
+    "genuine",
+    "spam"
+  ],
+  "model_type": "TF-IDF + Naive Bayes",
+  "features": "ngram(1,2), max_features=5000",
+  "training_samples": 41
+}
