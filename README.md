@@ -1,315 +1,227 @@
-# 🛒 TrustCart – Smart Product Review Platform with AI Spam Detection
+<div align="center">
 
-A full-stack web application where users browse products, add items to a cart, submit reviews, and an ML model automatically classifies reviews as **genuine** or **spam** in real time.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:10B981,50:059669,100:047857&height=220&section=header&text=TrustCart&fontSize=75&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=AI-Powered%20Review%20Spam%20Detection%20%F0%9F%A4%96&descAlignY=58&descAlign=50" width="100%"/>
+
+<br/>
+
+[![React](https://img.shields.io/badge/React%2018-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org/)
+[![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+
+<br/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&pause=1000&color=10B981&center=true&vCenter=true&width=650&lines=AI+spam+detection+on+every+review+%F0%9F%A4%96;TF-IDF+%2B+Naive+Bayes+ML+pipeline+%F0%9F%A7%A0;Full-stack+MERN+%2B+Flask+architecture+%F0%9F%8F%97%EF%B8%8F;JWT+auth+%2B+bcrypt+security+%F0%9F%94%90;Real-time+spam+scoring+%26+classification+%E2%9A%A1" alt="Typing SVG" />
+</p>
+
+<br/>
+
+<blockquote>
+<strong>TrustCart</strong> is a full-stack e-commerce review platform where every review is automatically classified as <strong>genuine</strong> or <strong>spam</strong> in real time using a custom-trained ML model — TF-IDF vectorization + Naive Bayes, served via a Flask REST API.
+</blockquote>
+
+<br/>
+
+</div>
 
 ---
 
-## 🧱 Tech Stack
+## 🏗️ Architecture
 
-| Layer      | Technology                            |
-|------------|---------------------------------------|
-| Frontend   | React 18, React Router v6             |
-| Backend    | Node.js, Express.js                   |
-| Database   | MongoDB + Mongoose                    |
-| Auth       | JWT (JSON Web Tokens) + bcrypt        |
-| ML Model   | Python, scikit-learn (TF-IDF + Naive Bayes) |
-| ML API     | Flask REST service                    |
+```
+┌─────────────────┐     ┌──────────────────┐     ┌─────────────────────┐
+│   React Frontend │────▶│  Express Backend  │────▶│  MongoDB (Mongoose) │
+│   (Port 3000)    │     │   (Port 5000)     │     └─────────────────────┘
+└─────────────────┘     └────────┬─────────┘
+                                  │ review text
+                                  ▼
+                         ┌──────────────────┐
+                         │   Flask ML API    │
+                         │   (Port 8000)     │
+                         │  TF-IDF + NB      │
+                         └──────────────────┘
+```
+
+---
+
+## 🌟 Features
+
+<table>
+  <tr>
+    <td align="center" width="220">🤖<br/><strong>AI Spam Detection</strong><br/><sub>Every review auto-classified as genuine or spam with a confidence score</sub></td>
+    <td align="center" width="220">🛒<br/><strong>Product Browsing</strong><br/><sub>Browse, search, and filter products with a clean UI</sub></td>
+    <td align="center" width="220">⭐<br/><strong>Trusted Reviews</strong><br/><sub>Average ratings computed from genuine reviews only</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="220">🔐<br/><strong>JWT Auth</strong><br/><sub>Secure login & signup with bcrypt password hashing</sub></td>
+    <td align="center" width="220">🚨<br/><strong>Spam Badges</strong><br/><sub>Spam reviews shown in a collapsible section with % spam score</sub></td>
+    <td align="center" width="220">🧪<br/><strong>Batch Prediction</strong><br/><sub>ML API supports single & batch review classification</sub></td>
+  </tr>
+</table>
+
+---
+
+## 🛠️ Tech Stack
+
+<div align="center">
+
+| Layer | Technology |
+|-------|-----------|
+| **Frontend** | React 18 · React Router v6 · Axios |
+| **Backend** | Node.js · Express.js · JWT · bcrypt |
+| **Database** | MongoDB · Mongoose |
+| **ML Model** | Python · scikit-learn (TF-IDF + Naive Bayes) |
+| **ML API** | Flask REST service |
+| **Auth** | JSON Web Tokens (7-day expiry) |
+
+</div>
 
 ---
 
 ## 📁 Project Structure
 
 ```
-trustcart/
-├── backend/                  # Express.js API server
-│   ├── models/               # Mongoose schemas (User, Product, Review)
-│   ├── routes/               # auth.js, products.js, reviews.js
-│   ├── middleware/            # JWT auth middleware
-│   ├── server.js             # Entry point
-│   ├── .env.example          # Environment variable template
-│   └── package.json
-│
+TrustCart/
 ├── frontend/                 # React SPA
-│   ├── public/               # index.html
 │   └── src/
+│       ├── components/       # Navbar, ProductCard, ReviewCard, StarRating
+│       ├── pages/            # ProductList, ProductDetail, Cart, Login, Signup
 │       ├── context/          # AuthContext (global user state)
-│       ├── utils/            # api.js (axios client)
-│       ├── components/       # Navbar, ProductCard, ReviewCard, ReviewForm, StarRating
-│       ├── pages/            # LoginPage, SignupPage, ProductListPage, ProductDetailPage, CartPage
-│       ├── App.js            # Router + protected routes
-│       ├── index.js
-│       └── index.css         # Design system (CSS variables, animations)
+│       └── utils/            # api.js (axios client)
+│
+├── backend/                  # Express.js API
+│   ├── models/               # User, Product, Review schemas
+│   ├── routes/               # auth.js, products.js, reviews.js
+│   ├── middleware/           # JWT auth middleware
+│   └── server.js
 │
 ├── ml-model/                 # Python ML service
-│   ├── train_model.py        # Train TF-IDF + Naive Bayes, saves spam_model.pkl
+│   ├── train_model.py        # Trains TF-IDF + Naive Bayes, saves .pkl
 │   ├── app.py                # Flask API (/predict, /batch-predict, /health)
-│   ├── requirements.txt
-│   └── spam_model.pkl        # Generated after training
+│   ├── spam_model.pkl        # Generated after training
+│   └── requirements.txt
 │
-├── seed/                     # MongoDB seed data
-│   ├── seedProducts.js       # Inserts 8 dummy products
-│   └── package.json
-│
-└── README.md
+└── seed/                     # MongoDB seed data (8 dummy products)
 ```
 
 ---
 
-## ⚙️ Prerequisites
+## 🚀 Getting Started
 
-- **Node.js** v18+ and npm
-- **MongoDB** running locally on port 27017 (or provide Atlas URI)
-- **Python 3.9+** and pip
+### Prerequisites
 
----
+- Node.js 18+
+- Python 3.9+
+- MongoDB running locally on port `27017`
 
-## 🚀 Setup & Run (Step by Step)
-
-### Step 1 – Clone & enter project
-
-```bash
-cd trustcart
-```
-
----
-
-### Step 2 – Train the ML Model
+### Step 1 — Train the ML Model
 
 ```bash
 cd ml-model
 pip install -r requirements.txt
-python train_model.py       # Trains model, saves spam_model.pkl
-python app.py               # Starts Flask service on http://localhost:8000
+python train_model.py        # generates spam_model.pkl
+python app.py                # Flask API on http://localhost:8000
 ```
 
-✅ Keep this terminal running.
-
----
-
-### Step 3 – Start the Backend
+### Step 2 — Start the Backend
 
 ```bash
 cd backend
 npm install
-npm run dev                 # Starts on http://localhost:5000
+cp .env.example .env         # fill in your MONGO_URI and JWT_SECRET
+npm run dev                  # Express on http://localhost:5000
 ```
 
-✅ Keep this terminal running.
-
----
-
-### Step 4 – Seed the Database
+### Step 3 — Seed the Database
 
 ```bash
 cd seed
 npm install
-node seedProducts.js        # Inserts 8 dummy products into MongoDB
+node seedProducts.js         # inserts 8 products into MongoDB
 ```
 
----
-
-### Step 5 – Start the Frontend
+### Step 4 — Start the Frontend
 
 ```bash
 cd frontend
 npm install
-npm start                   # Opens http://localhost:3000
+npm start                    # React on http://localhost:3000
 ```
 
 ---
 
-## 🌐 API Documentation
+## 🤖 ML Model Details
 
-### Auth Endpoints
+The spam classifier is a **scikit-learn Pipeline** — easy to train, serialize, and serve:
 
-#### `POST /api/auth/signup`
-Register a new user.
+| Component | Detail |
+|-----------|--------|
+| **Vectorizer** | TF-IDF · unigrams + bigrams · top 5,000 features |
+| **Classifier** | Multinomial Naive Bayes (alpha=0.5) |
+| **Training data** | 52 reviews (22 spam · 30 genuine) · 80/20 split |
+| **Output** | `prediction`, `spam_probability`, `genuine_probability` |
 
-**Request body:**
-```json
-{ "name": "Jane Smith", "email": "jane@example.com", "password": "secret123" }
-```
+**Spam signals the model detects:** ALL CAPS · excessive `!!!` · promo URLs · words like FREE, BUY NOW, CLICK HERE, DISCOUNT, WINNER.
 
-**Response:**
-```json
-{ "token": "<jwt>", "user": { "id": "...", "name": "Jane Smith", "email": "jane@example.com" } }
-```
+### Test it yourself
 
----
+```bash
+# Should be SPAM ❌
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"text": "BUY NOW!!! FREE iPhone at www.deals.com!!! LIMITED TIME!!!"}'
 
-#### `POST /api/auth/login`
-Login with existing credentials.
-
-**Request body:**
-```json
-{ "email": "jane@example.com", "password": "secret123" }
-```
-
----
-
-### Product Endpoints
-
-#### `GET /api/products`
-Returns all products.
-
-#### `GET /api/products/:id`
-Returns a single product by ID.
-
----
-
-### Review Endpoints
-
-#### `GET /api/reviews/product/:productId`
-Returns reviews for a product, split into genuine and spam.
-
-**Response:**
-```json
-{
-  "genuine": [...],
-  "spam": [...],
-  "avgRating": "4.2",
-  "totalReviews": 8
-}
+# Should be GENUINE ✅
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Battery life is decent but camera struggles in low light."}'
 ```
 
 ---
 
-#### `POST /api/reviews` 🔒 (Requires JWT)
-Submit a new review. ML model classifies it automatically.
+## 🔒 Security
 
-**Headers:** `Authorization: Bearer <token>`
-
-**Request body:**
-```json
-{ "text": "Great product, very fast delivery!", "rating": 5, "productId": "..." }
-```
-
-**Response:**
-```json
-{
-  "review": { ..., "isSpam": false, "spamScore": 0.08 },
-  "spamDetected": false,
-  "message": "Review submitted successfully!"
-}
-```
-
----
-
-#### `DELETE /api/reviews/:id` 🔒 (Requires JWT)
-Delete your own review.
-
----
-
-### ML Service Endpoints
-
-#### `GET http://localhost:8000/health`
-Check if ML service and model are loaded.
-
-#### `POST http://localhost:8000/predict`
-Classify a single review text.
-
-**Request body:**
-```json
-{ "text": "BUY NOW!! FREE offer at www.spam.com!!" }
-```
-
-**Response:**
-```json
-{
-  "prediction": "spam",
-  "spam_probability": 0.9231,
-  "genuine_probability": 0.0769
-}
-```
-
-#### `POST http://localhost:8000/batch-predict`
-Classify multiple reviews at once.
-
----
-
-## 🤖 Machine Learning Details
-
-### Model
-- **Vectorizer:** TF-IDF (Term Frequency–Inverse Document Frequency)
-  - Unigrams + bigrams (`ngram_range=(1, 2)`)
-  - Top 5,000 features
-  - English stop words removed
-- **Classifier:** Multinomial Naive Bayes (alpha=0.5)
-- **Pipeline:** sklearn `Pipeline` → easy serialization with pickle
-
-### Training Data
-- 22 spam examples (promotional, fake, link-bait language)
-- 30 genuine examples (honest, balanced, natural language)
-- 80/20 train/test split
-
-### How Spam is Detected
-The model looks for patterns like:
-- ALL CAPS words
-- Excessive punctuation (`!!!`, `???`)
-- Promotional URLs and links
-- Words: FREE, BUY NOW, CLICK, DISCOUNT, OFFER, WINNER, etc.
-- Unnatural review patterns (too short + too enthusiastic)
-
----
-
-## 🖥️ Frontend Pages
-
-| Page | Route | Description |
-|------|-------|-------------|
-| Products | `/products` | Browse all products with search & filter |
-| Product Detail | `/products/:id` | View product, genuine reviews, spam section |
-| Cart | `/cart` | View selected products, adjust quantity, and clear the cart |
-| Login | `/login` | JWT-based login form |
-| Signup | `/signup` | Account registration |
+- Passwords hashed with **bcrypt** (10 salt rounds)
+- JWT tokens expire in **7 days**
+- Protected routes require `Authorization: Bearer <token>`
+- Users can only delete **their own** reviews
 
 ---
 
 ## 📊 Review Display Logic
 
-On the Product Detail Page:
-- **Genuine reviews** → displayed prominently with stars and user info
-- **Spam reviews** → collapsed in a togglable section, shown with red "🚨 SPAM" badge and spam score %
-- **Average rating** → computed from genuine reviews only
-- **AI badge** → shown on the review form to inform users
+| Review Type | How it's shown |
+|-------------|---------------|
+| ✅ Genuine | Displayed prominently with stars and user info |
+| 🚨 Spam | Collapsed section · red SPAM badge · spam score % |
+| ⭐ Rating | Average computed from **genuine reviews only** |
 
 ---
 
-## 🗄️ Database Schemas
+## 🤝 Contributing
 
-### User
-```js
-{ name: String, email: String (unique), password: String (hashed) }
-```
-
-### Product
-```js
-{ title, description, price, image, category }
-```
-
-### Review
-```js
-{ text, rating (1-5), userId (ref), productId (ref), isSpam (bool), spamScore (0-1) }
-```
+1. Fork the repository
+2. Create your feature branch: `git checkout -b feature/amazing-feature`
+3. Commit: `git commit -m 'Add amazing feature'`
+4. Push: `git push origin feature/amazing-feature`
+5. Open a Pull Request
 
 ---
 
-## 🔒 Security Features
+## 📄 License
 
-- Passwords hashed with **bcrypt** (10 salt rounds)
-- JWT tokens expire in **7 days**
-- Protected routes require `Authorization: Bearer <token>` header
-- Users can only delete **their own** reviews
+This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-## 🧪 Testing Spam Detection
+<div align="center">
 
-Try these reviews to test the ML model:
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:10B981,50:059669,100:047857&height=120&section=footer" width="100%"/>
 
-**Should be SPAM:**
-- `"BUY NOW!!! FREE iPhone at www.deals.com!!! LIMITED TIME!!!"`
-- `"This is amazing! Visit our site for exclusive discount code SAVE50!!!"`
+<sub>Built with 🤖 ML + ⚡ MERN Stack</sub>
 
-**Should be GENUINE:**
-- `"The battery life is decent but I wish the camera was better in low light."`
-- `"Solid build quality. Took a while to set up but works exactly as described."`
+</div>
